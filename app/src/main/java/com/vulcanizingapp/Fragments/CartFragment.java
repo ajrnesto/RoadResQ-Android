@@ -1,5 +1,6 @@
 package com.vulcanizingapp.Fragments;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
@@ -152,15 +154,35 @@ public class CartFragment extends Fragment implements CartItemAdapter.OnCartItem
                                                                 .addOnSuccessListener(new OnSuccessListener<Void>() {
                                                                     @Override
                                                                     public void onSuccess(Void unused) {
-                                                                        FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
-                                                                        FragmentTransaction fragmentTransaction= fragmentManager.beginTransaction();
-                                                                        Fragment ordersFragment = new OrdersFragment();
-                                                                        fragmentTransaction.replace(R.id.fragmentHolder, ordersFragment, "ORDERS_FRAGMENT");
-                                                                        fragmentTransaction.addToBackStack("ORDERS_FRAGMENT");
-                                                                        fragmentTransaction.commit();
+                                                                        MaterialAlertDialogBuilder dialogSuccess = new MaterialAlertDialogBuilder(requireContext());
+                                                                        dialogSuccess.setTitle("Order Confirmation");
+                                                                        dialogSuccess.setMessage("Success! Your order has been placed.");
+                                                                        dialogSuccess.setPositiveButton("Proceed", (dialogInterface, i) -> {
+                                                                            FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
+                                                                            FragmentTransaction fragmentTransaction= fragmentManager.beginTransaction();
+                                                                            Fragment ordersFragment = new OrdersFragment();
+                                                                            fragmentTransaction.replace(R.id.fragmentHolder, ordersFragment, "ORDERS_FRAGMENT");
+                                                                            fragmentTransaction.addToBackStack("ORDERS_FRAGMENT");
+                                                                            fragmentTransaction.commit();
 
-                                                                        Toast.makeText(requireContext(), "Your order has been placed.", Toast.LENGTH_SHORT).show();
-                                                                        btnPlaceOrder.setEnabled(true);
+                                                                            Toast.makeText(requireContext(), "Your order has been placed.", Toast.LENGTH_SHORT).show();
+                                                                            btnPlaceOrder.setEnabled(true);
+                                                                        });
+                                                                        dialogSuccess.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                                                                            @Override
+                                                                            public void onDismiss(DialogInterface dialogInterface) {
+                                                                                FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
+                                                                                FragmentTransaction fragmentTransaction= fragmentManager.beginTransaction();
+                                                                                Fragment ordersFragment = new OrdersFragment();
+                                                                                fragmentTransaction.replace(R.id.fragmentHolder, ordersFragment, "ORDERS_FRAGMENT");
+                                                                                fragmentTransaction.addToBackStack("ORDERS_FRAGMENT");
+                                                                                fragmentTransaction.commit();
+
+                                                                                Toast.makeText(requireContext(), "Your order has been placed.", Toast.LENGTH_SHORT).show();
+                                                                                btnPlaceOrder.setEnabled(true);
+                                                                            }
+                                                                        });
+                                                                        dialogSuccess.show();
                                                                     }
                                                                 });
                                                     }

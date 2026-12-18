@@ -1,5 +1,6 @@
 package com.vulcanizingapp.Fragments;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -24,6 +25,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.checkbox.MaterialCheckBox;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -495,16 +497,33 @@ public class FormAppointmentFragment extends Fragment {
                                                                         Utils.Cache.removeKey(requireActivity().getApplicationContext(), "latitude");
                                                                         Utils.Cache.removeKey(requireActivity().getApplicationContext(), "longitude");
                                                                         Utils.Cache.removeKey(requireActivity().getApplicationContext(), "addressLine");
-                                                                        Toast.makeText(requireActivity().getApplicationContext(), "Successfully submitted", Toast.LENGTH_SHORT).show();
-
-                                                                        if (!Utils.Cache.getBoolean(requireContext(), "sos_mode")) {
-                                                                            FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
-                                                                            FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-                                                                            Fragment appointmentsFragment = new AppointmentsFragment();
-                                                                            fragmentTransaction.replace(R.id.fragmentHolder, appointmentsFragment, "APPOINTMENTS_FRAGMENT");
-                                                                            fragmentTransaction.addToBackStack("APPOINTMENTS_FRAGMENT");
-                                                                            fragmentTransaction.commit();
-                                                                        }
+                                                                        MaterialAlertDialogBuilder dialogSuccess = new MaterialAlertDialogBuilder(requireContext());
+                                                                        dialogSuccess.setTitle("Appointment Confirmation");
+                                                                        dialogSuccess.setMessage("Success! Your appointment has been booked.");
+                                                                        dialogSuccess.setPositiveButton("Proceed", (dialogInterface, i) -> {
+                                                                            if (!Utils.Cache.getBoolean(requireContext(), "sos_mode")) {
+                                                                                FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
+                                                                                FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+                                                                                Fragment appointmentsFragment = new AppointmentsFragment();
+                                                                                fragmentTransaction.replace(R.id.fragmentHolder, appointmentsFragment, "APPOINTMENTS_FRAGMENT");
+                                                                                fragmentTransaction.addToBackStack("APPOINTMENTS_FRAGMENT");
+                                                                                fragmentTransaction.commit();
+                                                                            }
+                                                                        });
+                                                                        dialogSuccess.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                                                                            @Override
+                                                                            public void onDismiss(DialogInterface dialogInterface) {
+                                                                                if (!Utils.Cache.getBoolean(requireContext(), "sos_mode")) {
+                                                                                    FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
+                                                                                    FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+                                                                                    Fragment appointmentsFragment = new AppointmentsFragment();
+                                                                                    fragmentTransaction.replace(R.id.fragmentHolder, appointmentsFragment, "APPOINTMENTS_FRAGMENT");
+                                                                                    fragmentTransaction.addToBackStack("APPOINTMENTS_FRAGMENT");
+                                                                                    fragmentTransaction.commit();
+                                                                                }
+                                                                            }
+                                                                        });
+                                                                        dialogSuccess.show();
                                                                     });
                                                         }
                                                     });
@@ -516,15 +535,33 @@ public class FormAppointmentFragment extends Fragment {
                         Utils.Cache.removeKey(requireActivity().getApplicationContext(), "latitude");
                         Utils.Cache.removeKey(requireActivity().getApplicationContext(), "longitude");
                         Utils.Cache.removeKey(requireActivity().getApplicationContext(), "addressLine");
-                        Toast.makeText(requireActivity().getApplicationContext(), "Successfully submitted", Toast.LENGTH_SHORT).show();
-                        if (!Utils.Cache.getBoolean(requireContext(), "sos_mode")) {
-                            FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
-                            FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-                            Fragment appointmentsFragment = new AppointmentsFragment();
-                            fragmentTransaction.replace(R.id.fragmentHolder, appointmentsFragment, "APPOINTMENTS_FRAGMENT");
-                            fragmentTransaction.addToBackStack("APPOINTMENTS_FRAGMENT");
-                            fragmentTransaction.commit();
-                        }
+                        MaterialAlertDialogBuilder dialogSuccess = new MaterialAlertDialogBuilder(requireContext());
+                        dialogSuccess.setTitle("Appointment Confirmation");
+                        dialogSuccess.setMessage("Success! Your appointment has been booked.");
+                        dialogSuccess.setPositiveButton("Proceed", (dialogInterface, i) -> {
+                            if (!Utils.Cache.getBoolean(requireContext(), "sos_mode")) {
+                                FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
+                                FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+                                Fragment appointmentsFragment = new AppointmentsFragment();
+                                fragmentTransaction.replace(R.id.fragmentHolder, appointmentsFragment, "APPOINTMENTS_FRAGMENT");
+                                fragmentTransaction.addToBackStack("APPOINTMENTS_FRAGMENT");
+                                fragmentTransaction.commit();
+                            }
+                        });
+                        dialogSuccess.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                            @Override
+                            public void onDismiss(DialogInterface dialogInterface) {
+                                if (!Utils.Cache.getBoolean(requireContext(), "sos_mode")) {
+                                    FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
+                                    FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+                                    Fragment appointmentsFragment = new AppointmentsFragment();
+                                    fragmentTransaction.replace(R.id.fragmentHolder, appointmentsFragment, "APPOINTMENTS_FRAGMENT");
+                                    fragmentTransaction.addToBackStack("APPOINTMENTS_FRAGMENT");
+                                    fragmentTransaction.commit();
+                                }
+                            }
+                        });
+                        dialogSuccess.show();
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
